@@ -63,3 +63,41 @@ imports at your files. The 12 `step-…` pictures are new.
   for your layout, with a sticky header and section dots like yours. It was
   looked at on a phone, a tablet, a laptop and a desktop, and while a
   desktop window was narrowed to phone width.
+
+## Prompt for an AI assistant
+
+Paste this, with this folder attached or open in your editor:
+
+```
+You are updating the PropStax page on our website, at the route /platforms/propstax.
+The attached folder holds the new page as one React component, PropStaxPlatformPage.jsx, with its pictures in the propstax/ folder.
+Do these steps in order.
+
+1. Read the README.md in the attached folder first. It explains the component and what it changes.
+2. Look at one of our other platform pages to see how they are built. If you cannot see our code, stop and ask me to paste one.
+3. Put PropStaxPlatformPage.jsx and the propstax/ folder side by side, where our platform pages live.
+4. Use the component's default export in place of the current PropStax page component, on the same route.
+
+Keep these exactly as they are:
+- all text, and every link's address
+- the pictures, unless I ask you to use ones we already have
+- every section id and every data-section label
+- the prices, read from https://propstax.com/pricing.json when the page loads. If that file cannot be read, the page shows no prices. Keep it that way.
+- the moving background in the top section. It pauses when that section is off screen and stays still for visitors who turn on reduced motion.
+
+Do not:
+- add any package, library, CSS file or global script
+- change anything outside the PropStax page
+
+You may:
+- change the All Platforms and View All Platforms links into our router's link component
+- adjust the code to our style rules, as long as the page looks and works the same
+
+If our site sends a Content-Security-Policy, its connect-src must allow https://propstax.com. Tell me before you change it.
+
+When you are done, tell me:
+- every file you changed or added, and exactly what you changed in each
+- anything you were unsure about, as a question
+
+If any of this conflicts with how our site works, ask me before changing it.
+```

@@ -13,8 +13,8 @@ page loads, so they stay current with nothing needed for future edits.
    with the small `PropStaxEmbed.jsx` included, or link to it as a page of
    its own.
 3. **Your AI of choice.** Give either folder to your AI assistant and have it
-   fit the page to your standards, if the code doesn't already meet them. A
-   prompt to start from is below.
+   fit the page to your standards, if the code doesn't already meet them. Each
+   folder's README ends with a prompt written for that version.
 4. **None of these.** If neither option works for you, you can make the two
    changes by hand on the current page: change the "It Only Reads" heading in
    the "Why it works" section to "Built to Track Trades, Not Track You", and
@@ -22,21 +22,6 @@ page loads, so they stay current with nothing needed for future edits.
    do, or remove the figures from it altogether.
 
 Each folder has a README with the details.
-
-## Prompt for an AI assistant
-
-Paste this, with the folder you picked attached or open in your editor:
-
-```
-This folder holds an updated vendor page for PropStax on our site, at
-/platforms/propstax. Fit it into our codebase the way our other platform
-pages are built. Keep the copy, the pictures, the section ids and the
-data-section labels exactly as they are. Keep the price read from
-https://propstax.com/pricing.json as the page loads; if the file cannot be
-read, show no prices. Keep the hero's cursor effect, which pauses when the
-hero is off screen and stays still for visitors who ask for reduced motion.
-Tell me before changing anything else.
-```
 
 ## Questions
 

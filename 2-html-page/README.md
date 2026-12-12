@@ -77,3 +77,37 @@ desktops.
   picture, or the back button or gesture.
 - **The fonts** are Archivo, Inter and JetBrains Mono, in `fonts/`, with
   their SIL Open Font License texts.
+
+## Prompt for an AI assistant
+
+Paste this, with this folder attached or open in your editor:
+
+```
+You are updating the PropStax page on our website, at the route /platforms/propstax.
+The attached folder holds the new page as a finished HTML page: the propstax/ folder (index.html with its pictures, fonts and one script) and PropStaxEmbed.jsx, a small React component that shows the page inside our header and footer.
+Nothing in it needs building or installing. Do these steps in order.
+
+1. Read the README.md in the attached folder first. It explains each file and setting.
+2. Put the propstax/ folder where our site serves files as they are. In a Vite app that is the public/ folder, so the page loads at /propstax/index.html.
+3. Look at one of our other platform pages to see how they are built. If you cannot see our code, stop and ask me to paste one.
+4. Put PropStaxEmbed.jsx beside our platform pages, and use its default export in place of the current PropStax page component, on the same route.
+5. If the page loads from an address other than /propstax/index.html, change PAGE_URL at the top of PropStaxEmbed.jsx to that address.
+6. If our sticky header is not 80px tall, change HEADER_OFFSET in PropStaxEmbed.jsx to its height.
+
+Keep these exactly as they are:
+- every file inside the propstax/ folder. Do not edit index.html, its script, its pictures or its fonts.
+- the SECTIONS list in PropStaxEmbed.jsx, which must match the page's data-section labels
+
+Do not:
+- rewrite the HTML page as a React component. If we want a React component, we will use the 1-react-component folder instead.
+- add any package or library
+- change anything outside the PropStax page
+
+If our site sends a Content-Security-Policy or an X-Frame-Options header, check that it lets this page load its prices from https://propstax.com, run its own styles and script, and show inside a frame on our own site. Tell me before you change any of these.
+
+When you are done, tell me:
+- every file you changed or added, and exactly what you changed in each
+- anything you were unsure about, as a question
+
+If any of this conflicts with how our site works, ask me before changing it.
+```
