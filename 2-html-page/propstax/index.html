@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PropStax × Rithmic — Compatible Platform</title>
+<meta name="description" content="PropStax syncs your Rithmic evaluation and funded accounts and shows you the drawdown on each one, with payout rules, fees and payouts next to your trading P&amp;L.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.rithmic.com/platforms/propstax">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!--
+  PropStax's page for rithmic.com/platforms/propstax. It is a complete page
+  on its own, or Rithmic's site can show it inside its header and footer
+  with PropStaxEmbed.jsx. Everything it loads is in this folder: the
+  fonts (SIL Open Font License, texts in fonts/), the pictures, and the
+  cursor field (js/satellite-dots-cursor.js).
+-->
+<style>
+@font-face{font-family:'Archivo';src:url('fonts/archivo-latin.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-mono-latin.woff2') format('woff2');font-weight:100 800;font-display:swap}
+
+:root{
+  --black:#000;--forest:#031c15;--card:#04241b;--emerald:#07402f;
+  --mint:#5ee0b0;--mint-hover:#76e8be;--amber:#ffc857;--coral:#ff8370;
+  --text:#f4fff9;--text-hero:#c4d6ce;--text-lead:#b5c9c0;--text-spec:#d3e2db;--text-muted:#a3b8af;--text-dim:#8fa79c;--text-warn:#f3e6c4;
+  --line:rgba(94,224,176,.1);--line-card:rgba(94,224,176,.14);--line-media:rgba(94,224,176,.16);--line-outline:rgba(94,224,176,.3);
+  --display:'Archivo','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --body:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --mono:'JetBrains Mono',Monaco,Consolas,'Courier New',monospace;
+  --pad-x:20px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.is-framed{overflow:hidden}
+body{margin:0;background:var(--black);color:var(--text);font-family:var(--body);-webkit-font-smoothing:antialiased;line-height:1.5}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.icon{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.page{overflow-x:clip}
+.section{position:relative;padding:56px 0;border-bottom:1px solid var(--line);overflow:hidden}
+.section--forest{background:var(--forest)}
+.container{position:relative;z-index:1;width:100%;max-width:1140px;margin:0 auto;padding:0 var(--pad-x)}
+.header{text-align:center;margin-bottom:36px}
+.eyebrow{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
+.h2{font-family:var(--display);font-size:26px;font-weight:800;color:var(--text);margin:12px 0 10px;line-height:1.2}
+.lead{font-size:15px;color:var(--text-lead);line-height:1.6;max-width:680px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line-card);border-radius:14px}
+.shot{width:100%;border-radius:12px;border:1px solid var(--line-media);box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 40px rgba(94,224,176,.08)}
+
+/* The section glow Rithmic's page puts behind every other section. */
+.glow{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.glow span{position:absolute;display:block}
+.glow span:nth-child(1){top:-15%;left:5%;width:620px;height:520px;background:radial-gradient(ellipse,rgba(94,224,176,.08) 0%,rgba(94,224,176,.02) 40%,transparent 70%);filter:blur(40px)}
+.glow span:nth-child(2){bottom:-20%;right:0;width:560px;height:440px;background:radial-gradient(ellipse,rgba(7,64,47,.45) 0%,transparent 60%);filter:blur(40px)}
+.glow span:nth-child(3){top:30%;right:32%;width:320px;height:280px;background:radial-gradient(ellipse,rgba(255,200,87,.05) 0%,transparent 60%);filter:blur(30px)}
+
+/* Buttons and links */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:12px 20px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none;transition:background-color .15s,border-color .15s,box-shadow .15s}
+.btn .icon{font-size:14px}
+.btn--primary{background:var(--mint);color:var(--forest);box-shadow:0 0 24px rgba(94,224,176,.3)}
+.btn--primary:hover{background:var(--mint-hover)}
+.btn--ghost{background:transparent;color:var(--text);border:1px solid var(--line-outline)}
+.btn--ghost:hover{border-color:var(--mint)}
+.btn-row{display:flex;flex-direction:column;gap:12px}
+.btn-row--center{align-items:stretch}
+.text-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--mint);text-decoration:none}
+.text-link:hover{text-decoration:underline}
+
+/* 0. Hero */
+.hero{position:relative;overflow:hidden;padding:36px 0 56px;background:var(--forest);border-bottom:1px solid var(--line)}
+.hero__field{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hero__field canvas{display:block;width:100%;height:100%}
+.hero__veil{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(3,28,21,.74) 0%,rgba(3,28,21,.52) 42%,rgba(0,0,0,.88) 100%)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:13px;font-weight:600;color:var(--text-muted);text-decoration:none;margin-bottom:12px}
+.back:hover{color:var(--text)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;background:rgba(94,224,176,.1);border:1px solid rgba(94,224,176,.35);border-radius:999px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:22px}
+.cobrand{display:flex;align-items:center;gap:12px;margin-bottom:28px;flex-wrap:nowrap}
+.cobrand img{height:clamp(24px,7.5vw,30px);width:auto}
+.cobrand__x{font-size:clamp(18px,5vw,20px);color:#4f6b60;font-weight:200;line-height:1}
+.h1{font-family:var(--display);font-size:32px;font-weight:800;color:var(--text);line-height:1.1;margin:0 0 20px;letter-spacing:-.01em}
+.hero__copy{font-size:16px;color:var(--text-hero);line-height:1.65;margin:0 0 32px;max-width:540px}
+
+/* 1. What PropStax does */
+.features{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.feature{padding:22px}
+.feature__tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:12px}
+.feature__title{font-family:var(--display);font-size:22px;font-weight:800;color:var(--text);margin:0 0 10px}
+.feature__body{font-size:15.5px;color:var(--text-lead);line-height:1.6;margin:0}
+
+/* 2. Why it works */
+.pillars{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.pillar{padding:24px}
+.pillar__icon{width:42px;height:42px;border-radius:10px;background:rgba(94,224,176,.12);display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--mint);font-size:20px}
+.pillar__title{font-family:var(--display);font-size:18px;font-weight:800;color:var(--text);margin:0 0 8px}
+.pillar__body{font-size:14.5px;color:var(--text-hero);line-height:1.6;margin:0}
+
+/* 3. See it in action */
+.showcase{display:flex;flex-direction:column;gap:48px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:center}
+.row__title{font-family:var(--display);font-size:22px;font-weight:800;color:var(--text);margin:10px 0 12px;line-height:1.25}
+.row__body{font-size:16px;color:var(--text-lead);line-height:1.6;margin:0}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,200px));justify-content:center;gap:14px}
+.phones img{border-radius:22px}
+
+/* 4. Rithmic connection */
+.pill-check{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:6px 14px;border-radius:999px;background:rgba(94,224,176,.1);border:1px solid rgba(94,224,176,.3);font-size:13.5px;color:var(--text);text-align:left}
+.pill-check .icon{color:var(--mint);font-size:14px}
+
+/* The steps. Without script they are a grid of cards; the script turns
+   them into one step at a time with Previous and Next. */
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.step{margin:0;padding:12px;display:flex;flex-direction:column;gap:12px}
+.step img{width:100%;border-radius:8px}
+.step__num{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--mint)}
+.step__head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.step__title{font-family:var(--display);font-size:17px;font-weight:800;color:var(--text)}
+.step__body{font-size:14px;color:var(--text-lead);line-height:1.55;margin:0}
+.step__caption{padding:0 6px 6px}
+
+.stepper .steps{display:grid;grid-template-columns:minmax(0,1fr)}
+.stepper .step{grid-area:1/1;padding:0;background:none;border:0}
+/* Every step stays in the stack, so the frame is as tall as the longest
+   step's words on every step, and the buttons under it never move. */
+.stepper .step.is-off{visibility:hidden}
+.stepper__stage{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.stepper__frame{padding:12px;touch-action:pan-y}
+.stepper__frame .step img{border-radius:8px}
+.stepper__count{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);text-align:center;margin:0 0 4px}
+.stepper__controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.stepper__arrow{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line-outline);background:transparent;font-size:14px;font-weight:700;cursor:pointer;transition:border-color .15s,opacity .15s}
+.stepper__arrow:hover:not(:disabled){border-color:var(--mint)}
+.stepper__arrow:disabled{opacity:.35;cursor:default}
+.stepper__arrow .icon{font-size:18px}
+.stepper__arrow-label{display:none}
+.stepper__dots{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap}
+.stepper__dot{width:28px;height:28px;padding:0;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.stepper__dot::before{content:'';width:8px;height:8px;border-radius:50%;background:rgba(244,255,249,.3);transition:all .18s ease}
+.stepper__dot[aria-current="step"]::before{width:10px;height:10px;background:var(--mint);box-shadow:0 0 10px rgba(94,224,176,.6)}
+.stepper__list{display:none;list-style:none;margin:0;padding:0}
+.stepper .step__caption{padding:14px 4px 0}
+
+/* A phone shows the phone capture, capped so a step fits on the screen. */
+@media (max-width:639px){
+  .stepper .step picture img{width:min(78%,280px);margin:0 auto;border-radius:18px;border:1px solid var(--line-media)}
+  .stepper__frame{padding:16px 12px 12px}
+}
+
+.note{display:flex;gap:12px;align-items:flex-start;margin-top:26px;padding:16px 20px;border-radius:12px;background:rgba(255,200,87,.08);border:1px solid rgba(255,200,87,.35);font-size:14.5px;color:var(--text-warn);line-height:1.6}
+.note .icon{color:var(--amber);font-size:18px;margin-top:2px}
+
+/* 5. Supported and pricing */
+.supported{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;max-width:1100px;margin:0 auto;align-items:start}
+.h2--col{font-size:24px;margin:12px 0 20px}
+.dl{margin:0;overflow:hidden}
+.dl__row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 20px;border-top:1px solid var(--line)}
+.dl__row:first-child{border-top:0}
+.dt{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);padding-top:2px}
+.dt--never{color:var(--coral)}
+.dd{margin:0;font-size:14.5px;color:var(--text-spec);line-height:1.55}
+.dd a{color:var(--mint);font-weight:600}
+.plans-sub{font-size:14.5px;color:var(--text-lead);margin:0 0 20px;line-height:1.55}
+.plans{display:flex;flex-direction:column;gap:16px}
+.coupon{display:flex;align-items:center;flex-wrap:wrap;gap:16px 18px;padding:18px 20px;border-radius:14px;border:1px dashed rgba(255,200,87,.48);background:linear-gradient(115deg,rgba(88,64,16,.34) 0%,rgba(4,36,27,.94) 58%,var(--card) 100%)}
+.coupon__code{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:8px;background:rgba(16,24,18,.72);border:1px solid rgba(255,200,87,.48);font-family:var(--mono);font-size:16px;font-weight:800;letter-spacing:.14em;color:var(--amber);cursor:pointer;transition:background-color .15s,border-color .15s}
+.coupon__code:hover{background:rgba(255,200,87,.14);border-color:rgba(255,200,87,.75)}
+.coupon__code .icon{font-size:15px;stroke-width:2.2}
+.coupon__meta{flex:1 1 180px;min-width:0}
+.coupon__label{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px}
+.coupon__text{font-size:16px;font-weight:700;color:var(--text);line-height:1.4;margin:0}
+.coupon__pro{color:var(--amber)}
+/* With the code: Pro monthly struck through, then Pro quarterly a month in the code's yellow (the script's "The prices").
+   A row of its own, from the code's left edge: under the code on a desktop, under the words on a phone. */
+.coupon__deal{flex:0 0 100%;text-align:left}
+.coupon__price{display:flex;align-items:baseline;gap:6px;margin:0}
+.coupon__was{font-size:15px;color:var(--text-dim)}
+.coupon__amt{font-family:var(--display);font-size:24px;font-weight:800;color:var(--amber);line-height:1.15}
+.coupon__per{font-size:13.5px;color:var(--text-dim)}
+.coupon__billed{font-size:12.5px;color:var(--text-dim);margin:2px 0 0}
+.plan{padding:24px}
+.plan--pro{border-color:rgba(94,224,176,.45);box-shadow:0 0 30px rgba(94,224,176,.1)}
+.plan__name{font-family:var(--display);font-size:20px;font-weight:800;color:var(--text);margin:0 0 10px}
+.plan__body{font-size:14.5px;color:var(--text-hero);line-height:1.55;margin:0}
+/* The prices, read from propstax.com/pricing.json as the page loads (the script's "The prices"). */
+.plan__price{display:flex;align-items:baseline;gap:6px;margin:-2px 0 4px}
+.plan__amt{font-family:var(--display);font-size:28px;font-weight:800;color:var(--text);line-height:1.15}
+.plan__per{font-size:14px;color:var(--text-dim)}
+.plan__price + .plan__body{margin-top:10px}
+.plans-foot{margin-top:8px}
+.disclaimer{font-size:13px;color:var(--text-dim);margin:4px 0 0}
+
+/* 6. Get started */
+.cta{text-align:center}
+.cta .container{max-width:760px}
+.h2--cta{font-size:26px;margin:12px 0 22px;line-height:1.15}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:30px}
+.tag{padding:5px 12px;border-radius:999px;border:1px solid rgba(94,224,176,.3);font-size:13px;color:var(--text-hero)}
+.social{display:flex;justify-content:center;margin-top:28px}
+.social a{width:44px;height:44px;border-radius:999px;border:1px solid rgba(94,224,176,.25);display:flex;align-items:center;justify-content:center;color:var(--text-muted);transition:color .15s,border-color .15s}
+.social a:hover{color:var(--mint);border-color:var(--mint)}
+.social svg{width:18px;height:18px;fill:currentColor}
+.all{margin-top:20px}
+.all a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--text-dim);text-decoration:none}
+.all a:hover{color:var(--text)}
+
+@media (min-width:520px){
+  .btn-row{flex-direction:row;flex-wrap:wrap}
+  .btn-row--center{justify-content:center}
+}
+@media (min-width:640px){
+  :root{--pad-x:32px}
+  .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dl__row{grid-template-columns:150px minmax(0,1fr);gap:18px}
+  .stepper__arrow-label{display:inline}
+  .stepper__arrow{padding:0 16px}
+  .h1{font-size:40px}
+  .cobrand{gap:22px}
+  .cobrand img{height:36px}
+  .cobrand__x{font-size:28px}
+}
+@media (min-width:768px){
+  .section{padding:74px 0}
+  .features{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feature{padding:28px}
+  .h2{font-size:32px}
+  .lead{font-size:17px}
+  .hero__copy{font-size:18px}
+}
+@media (min-width:1024px){
+  :root{--pad-x:40px}
+  .section{padding:90px 0}
+  .hero{padding:48px 0 80px}
+  .hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px}
+  .badge{margin-bottom:30px}
+  .cobrand{margin-bottom:40px}
+  .cobrand img{height:42px}
+  .cobrand__x{font-size:34px}
+  .h1{font-size:clamp(34px,3.8vw,48px);margin-bottom:24px}
+  .hero__copy{margin-bottom:40px}
+  .h2{font-size:clamp(26px,3.2vw,38px)}
+  .header{margin-bottom:44px}
+  .pillars{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .showcase{gap:72px}
+  .row{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:48px}
+  .row--reverse{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+  .row--reverse .row__media{order:2}
+  .row__title{font-size:28px}
+  .phones{grid-template-columns:repeat(2,minmax(0,240px))}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .supported{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px}
+  .h2--col{font-size:30px}
+  .h2--cta{font-size:clamp(28px,4vw,42px)}
+
+  /* On a desktop the step list sits beside the picture, so every step's
+     name stays in view and the caption goes with the step picked. */
+  .stepper__stage{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:28px}
+  .stepper__list{display:flex;flex-direction:column;gap:8px}
+  .stepper .step__caption,.stepper__dots,.stepper__count{display:none}
+  .stepper__controls{justify-content:flex-start;gap:12px}
+  .stepper__item{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--line-card);background:var(--card);cursor:pointer;transition:border-color .15s,background-color .15s}
+  .stepper__item:hover{border-color:rgba(94,224,176,.35)}
+  .stepper__item[aria-current="step"]{border-color:rgba(94,224,176,.55);background:#05301f;box-shadow:0 0 24px rgba(94,224,176,.08)}
+  .stepper__item-head{display:flex;align-items:baseline;gap:10px}
+  .stepper__item-body{display:none;font-size:14px;color:var(--text-lead);line-height:1.55;margin:8px 0 0}
+  .stepper__item[aria-current="step"] .stepper__item-body{display:block}
+}
+/* On Rithmic's site a column of section dots sits on the right from 1024px;
+   until the page is wide enough to clear it, keep the content off it. */
+@media (min-width:1024px) and (max-width:1279px){
+  html.is-framed .container{padding-right:76px}
+}
+/* The desktop screenshots show at half their size or less on every screen,
+   so the arrows button in each one's corner opens it larger, in a viewer to
+   drag around. */
+.zoomable{position:relative}
+.zoom-chip{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(94,224,176,.45);background:rgba(3,28,21,.88);cursor:pointer}
+.zoom-chip .icon{font-size:15px;color:var(--mint)}
+html.viewer-open{overflow:hidden}
+.viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#010c09;color:var(--text);overflow:hidden}
+.viewer::backdrop{background:rgba(0,0,0,.6)}
+.viewer__scroll{display:flex;width:100%;height:100%;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:manipulation}
+.viewer__scroll img{flex:none;margin:auto;max-width:none;height:auto;border-radius:6px;-webkit-user-drag:none;user-select:none}
+.viewer__scroll.can-drag{cursor:grab}
+.viewer__scroll.is-dragging{cursor:grabbing}
+.viewer__close{position:absolute;top:12px;right:12px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(94,224,176,.45);background:rgba(3,28,21,.92);color:var(--text);cursor:pointer}
+.viewer__close .icon{font-size:20px}
+.viewer__hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);margin:0;padding:8px 14px;border-radius:999px;border:1px solid rgba(94,224,176,.25);background:rgba(3,28,21,.92);font-size:13px;color:var(--text-lead);white-space:nowrap;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+</svg>
+
+<div class="page" id="page">
+
+<!-- 0. Platform -->
+<section class="hero" data-section="Platform" id="hero">
+  <div class="hero__field" aria-hidden="true"><canvas id="hero-canvas"></canvas></div>
+  <div class="hero__veil" aria-hidden="true"></div>
+  <div class="container">
+    <a class="back" href="/platforms" target="_top"><svg class="icon"><use href="#i-left"/></svg>All Platforms</a>
+    <div class="hero__grid">
+      <div>
+        <div class="badge">3rd Party Platform</div>
+        <div class="cobrand">
+          <img src="img/logo-on-dark.png" alt="PropStax" width="1399" height="276">
+          <span class="cobrand__x" aria-hidden="true">×</span>
+          <img src="img/RithmicLogo_White_Cropped.png" alt="Rithmic" width="1511" height="374">
+        </div>
+        <h1 class="h1">Every Prop Account, Tracked in One Place</h1>
+        <p class="hero__copy">PropStax syncs your Rithmic evaluation and funded accounts and shows you the drawdown on each one. Payout rules, fees and payouts are right there next to your trading P&amp;L, so you always know where every account stands.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://app.propstax.com/signup" target="_blank" rel="noopener">Sign up for PropStax<svg class="icon"><use href="#i-ext"/></svg></a>
+          <a class="btn btn--ghost" href="#rithmic-connection" data-scroll>How to Connect Rithmic<svg class="icon"><use href="#i-down"/></svg></a>
+        </div>
+      </div>
+      <img class="shot" data-zoom src="img/01-account-page.jpg" width="1600" height="1000" fetchpriority="high" alt="PropStax account page for a sample evaluation account, showing distance until blown, balance and evaluation progress">
+    </div>
+  </div>
+</section>
+
+<!-- 1. What PropStax does -->
+<section class="section" data-section="What PropStax Does">
+  <div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="container">
+    <div class="header">
+      <span class="eyebrow">What PropStax does</span>
+      <h2 class="h2">Every Account at a Glance</h2>
+      <p class="lead">PropStax reads your prop accounts when you sync and shows you where each one stands, across every firm you trade with.</p>
+    </div>
+    <div class="features">
+      <div class="card feature">
+        <div class="feature__tag">Know which needs you first</div>
+        <h3 class="feature__title">Drawdown</h3>
+        <p class="feature__body">See the drawdown on every evaluation and funded account as of your last sync. The ones closest to their limit are at the top, so you see them first.</p>
+      </div>
+      <div class="card feature">
+        <div class="feature__tag">Target, days, consistency</div>
+        <h3 class="feature__title">Evaluation Progress</h3>
+        <p class="feature__body">See how far you are from each evaluation's profit target, how many days you've traded, and whether you're within the firm's consistency rule.</p>
+      </div>
+      <div class="card feature">
+        <div class="feature__tag">Days, Q-days, consistency, buffer</div>
+        <h3 class="feature__title">Payout Rules</h3>
+        <p class="feature__body">See every funded account's payout rules, with a check next to each one you've met, so you know what's still missing before you ask for a payout.</p>
+      </div>
+      <div class="card feature">
+        <div class="feature__tag">Costs and payouts</div>
+        <h3 class="feature__title">One Ledger</h3>
+        <p class="feature__body">Track every evaluation fee, reset, activation and payout, so you can see how profitable you really are, without spreadsheets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Why it works -->
+<section class="section section--forest" data-section="Why It Works">
+  <div class="container">
+    <div class="header">
+      <span class="eyebrow">Why it works</span>
+      <h2 class="h2">Built to Track Trades, Not Track You</h2>
+    </div>
+    <div class="pillars">
+      <div class="card pillar">
+        <div class="pillar__icon"><svg class="icon"><use href="#i-shield"/></svg></div>
+        <h3 class="pillar__title">Read-Only</h3>
+        <p class="pillar__body">PropStax can't place, modify or cancel an order.</p>
+      </div>
+      <div class="card pillar">
+        <div class="pillar__icon"><svg class="icon"><use href="#i-key"/></svg></div>
+        <h3 class="pillar__title">Login Never Stored</h3>
+        <p class="pillar__body">PropStax uses your Rithmic login to sync and never stores it.</p>
+      </div>
+      <div class="card pillar">
+        <div class="pillar__icon"><svg class="icon"><use href="#i-sync"/></svg></div>
+        <h3 class="pillar__title">Syncs When You Ask</h3>
+        <p class="pillar__body">PropStax only connects when you press Sync, and signs out of Rithmic when it's done.</p>
+      </div>
+      <div class="card pillar">
+        <div class="pillar__icon"><svg class="icon"><use href="#i-grid"/></svg></div>
+        <h3 class="pillar__title">Every Firm, One View</h3>
+        <p class="pillar__body">All your accounts, from every firm, in one dashboard and one calendar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. See it in action -->
+<section class="section" data-section="See It in Action">
+  <div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="container">
+    <div class="header">
+      <span class="eyebrow">See it in action</span>
+      <h2 class="h2">The Rules, Made Plain</h2>
+    </div>
+    <div class="showcase">
+      <div class="row">
+        <div class="row__media"><img class="shot" data-zoom src="img/02-evaluations.jpg" width="1600" height="536" loading="lazy" decoding="async" alt="PropStax Evaluations with sample accounts"></div>
+        <div><span class="eyebrow">01</span><h3 class="row__title">Evaluations</h3><p class="row__body">See how close each evaluation is to passing, with its drawdown, trading days and consistency.</p></div>
+      </div>
+      <div class="row row--reverse">
+        <div class="row__media"><img class="shot" data-zoom src="img/03-dashboard.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="PropStax Dashboard with sample accounts"></div>
+        <div><span class="eyebrow">02</span><h3 class="row__title">Dashboard</h3><p class="row__body">All your accounts on one screen, with the ones that matter most at the top.</p></div>
+      </div>
+      <div class="row">
+        <div class="row__media"><img class="shot" data-zoom src="img/04-funded-payout-rules.jpg" width="1600" height="439" loading="lazy" decoding="async" alt="PropStax Payout Rules with sample accounts"></div>
+        <div><span class="eyebrow">03</span><h3 class="row__title">Payout Rules</h3><p class="row__body">All your payout criteria in one easy-to-read location.</p></div>
+      </div>
+      <div class="row row--reverse">
+        <div class="row__media"><img class="shot" data-zoom src="img/05-calendar.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="PropStax P&amp;L Calendar with sample accounts"></div>
+        <div><span class="eyebrow">04</span><h3 class="row__title">P&amp;L Calendar</h3><p class="row__body">A P&amp;L calendar with daily, weekly and monthly views, all broken down to the stats you want to see.</p></div>
+      </div>
+      <div class="row row--reverse">
+        <div class="row__media phones">
+          <img class="shot" src="img/07-phone-dashboard.jpg" width="508" height="1100" loading="lazy" decoding="async" alt="PropStax dashboard on a phone">
+          <img class="shot" src="img/08-phone-evaluations.jpg" width="508" height="1100" loading="lazy" decoding="async" alt="PropStax evaluations on a phone">
+        </div>
+        <div><span class="eyebrow">05</span><h3 class="row__title">Desktop and Phone</h3><p class="row__body">Any modern browser, on desktop or phone. Nothing to install.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Rithmic connection -->
+<section class="section section--forest" data-section="Rithmic Connection" id="rithmic-connection">
+  <div class="container">
+    <div class="header">
+      <span class="eyebrow">Rithmic connection</span>
+      <h2 class="h2">Built on R | API+</h2>
+      <p class="lead">PropStax connects straight to Rithmic, read-only, so there's no desktop app to keep running.</p>
+      <div class="pill-check"><svg class="icon"><use href="#i-check"/></svg><span><strong>No account limit.</strong> Track every account at every firm.</span></div>
+    </div>
+
+    <div id="stepper">
+      <ol class="steps" aria-label="Connect Rithmic in six steps" style="list-style:none;margin:0;padding:0">
+        <li class="card step" data-step>
+          <picture>
+            <source media="(max-width:639px)" srcset="img/step-1-pick-rithmic-phone.jpg" width="840" height="1866">
+            <img src="img/step-1-pick-rithmic-desktop.jpg" width="960" height="866" loading="lazy" decoding="async" alt="Step 1: Pick Data Feed">
+          </picture>
+          <div class="step__caption"><div class="step__head"><span class="step__num">01</span><span class="step__title">Pick Data Feed</span></div>
+          <p class="step__body">In PropStax, click Sync in the top bar (or Sync Accounts on a new dashboard), keep Prop firm account selected and pick Rithmic.</p></div>
+        </li>
+        <li class="card step" data-step>
+          <picture>
+            <source media="(max-width:639px)" srcset="img/step-2-pick-your-firm-phone.jpg" width="840" height="1866">
+            <img src="img/step-2-pick-your-firm-desktop.jpg" width="960" height="866" loading="lazy" decoding="async" alt="Step 2: Pick Your Firm">
+          </picture>
+          <div class="step__caption"><div class="step__head"><span class="step__num">02</span><span class="step__title">Pick Your Firm</span></div>
+          <p class="step__body">Search for your prop firm and pick it.</p></div>
+        </li>
+        <li class="card step" data-step>
+          <picture>
+            <source media="(max-width:639px)" srcset="img/step-3-sign-in-phone.jpg" width="840" height="1866">
+            <img src="img/step-3-sign-in-desktop.jpg" width="960" height="866" loading="lazy" decoding="async" alt="Step 3: Sign In">
+          </picture>
+          <div class="step__caption"><div class="step__head"><span class="step__num">03</span><span class="step__title">Sign In</span></div>
+          <p class="step__body">Enter your Rithmic username and password as you would on any other platform, tick I'm not logged in to this account on any other device, and click Sign in.</p></div>
+        </li>
+        <li class="card step" data-step>
+          <picture>
+            <source media="(max-width:639px)" srcset="img/step-4-pick-accounts-phone.jpg" width="840" height="1866">
+            <img src="img/step-4-pick-accounts-desktop.jpg" width="960" height="866" loading="lazy" decoding="async" alt="Step 4: Pick Accounts">
+          </picture>
+          <div class="step__caption"><div class="step__head"><span class="step__num">04</span><span class="step__title">Pick Accounts</span></div>
+          <p class="step__body">Tick the accounts you want to track and click Sync.</p></div>
+        </li>
+        <li class="card step" data-step>
+          <picture>
+            <source media="(max-width:639px)" srcset="img/step-5-describe-new-accounts-phone.jpg" width="840" height="1866">
+            <img src="img/step-5-describe-new-accounts-desktop.jpg" width="960" height="866" loading="lazy" decoding="async" alt="Step 5: Classify New">
+          </picture>
+          <div class="step__caption"><div class="step__head"><span class="step__num">05</span><span class="step__title">Classify New</span></div>
+          <p class="step__body">The first time, pick each new account's type, size and plan, and add the fee you paid if you like. With Same for every account ticked, the other rows follow the first. Click Continue to sync.</p></div>
+        </li>
+        <li class="card step" data-step>
+          <picture>
+            <source media="(max-width:639px)" srcset="img/step-6-sync-complete-phone.jpg" width="840" height="1866">
+            <img src="img/step-6-sync-complete-desktop.jpg" width="960" height="866" loading="lazy" decoding="async" alt="Step 6: Complete">
+          </picture>
+          <div class="step__caption"><div class="step__head"><span class="step__num">06</span><span class="step__title">Complete</span></div>
+          <p class="step__body">If PropStax shows your new accounts' rules, check them and click Complete. Each account then shows Synced. Click Back to dashboard.</p></div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="note" role="note"><svg class="icon"><use href="#i-alert"/></svg><span>Sync when you're not logged in to the same Rithmic login somewhere else. Like any second Rithmic connection, a sync can log out the other session, which can affect open positions or orders.</span></div>
+
+    <div class="btn-row btn-row--center" style="margin-top:28px">
+      <a class="btn btn--ghost" href="https://help.propstax.com/connecting-brokers/rithmic/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-book"/></svg>Full Rithmic Guide<svg class="icon"><use href="#i-ext"/></svg></a>
+      <a class="btn btn--ghost" href="https://help.propstax.com" target="_blank" rel="noopener">Help Center<svg class="icon"><use href="#i-ext"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Supported -->
+<section class="section" data-section="Supported">
+  <div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="container">
+    <div class="supported">
+      <div>
+        <span class="eyebrow">Supported</span>
+        <h2 class="h2 h2--col">What Works with Rithmic</h2>
+        <dl class="card dl">
+          <div class="dl__row"><dt class="dt">Accounts</dt><dd class="dd">Prop firm accounts (evaluations, funded accounts, or live) as well as some personal accounts</dd></div>
+          <div class="dl__row"><dt class="dt">Firms</dt><dd class="dd">Any prop firm on Rithmic. If yours isn't set up yet, we add it on request. <a href="https://propstax.com/prop-firms" target="_blank" rel="noopener">See prop firms</a></dd></div>
+          <div class="dl__row"><dt class="dt">Markets</dt><dd class="dd">Any market available on your prop firm or personal broker's Rithmic connection</dd></div>
+          <div class="dl__row"><dt class="dt">Read at each sync</dt><dd class="dd">Your balances, risk settings, fills, commissions and daily P&amp;L, plus your trade history</dd></div>
+          <div class="dl__row"><dt class="dt dt--never">Never</dt><dd class="dd">Places, modifies or cancels any order, or stores your Rithmic login or password</dd></div>
+          <div class="dl__row"><dt class="dt">Gateways</dt><dd class="dd">Any gateway your firm offers</dd></div>
+          <div class="dl__row"><dt class="dt">Accounts in total</dt><dd class="dd">No limit</dd></div>
+          <div class="dl__row"><dt class="dt">Devices</dt><dd class="dd">Any modern browser, on desktop or phone. Nothing to install</dd></div>
+        </dl>
+      </div>
+      <div>
+        <span class="eyebrow">Pricing</span>
+        <h2 class="h2 h2--col" style="margin-bottom:8px">Use Code RITHMIC</h2>
+        <p class="plans-sub">Every new account starts with a free trial of Pro.</p>
+        <div class="plans">
+          <div class="coupon">
+            <button type="button" class="coupon__code" id="copy-code" aria-describedby="coupon-text"><span id="copy-label">RITHMIC</span><svg class="icon"><use href="#i-copy"/></svg><span class="sr-only">, copy the code</span></button>
+            <div class="coupon__meta">
+              <div class="coupon__label">Discount code</div>
+              <p class="coupon__text" id="coupon-text">Get the best publicly available discount on <span class="coupon__pro">Pro</span>.</p>
+            </div>
+            <span class="sr-only" aria-live="polite" id="copy-status"></span>
+          </div>
+          <div class="card plan" data-plan="basic">
+            <h3 class="plan__name">Basic</h3>
+            <p class="plan__body">All your prop firms and accounts, drawdown tracking, the P&amp;L calendar, the payout and cost ledger, and spreadsheet import</p>
+          </div>
+          <div class="card plan plan--pro" data-plan="pro">
+            <h3 class="plan__name">Pro</h3>
+            <p class="plan__body">Everything in Basic plus full journaling capabilities, personal, perpetual prop and crypto account syncs, AI MCP connections, and more.</p>
+          </div>
+        </div>
+        <div class="plans-foot">
+          <a class="text-link" href="https://propstax.com/pricing" target="_blank" rel="noopener">Current Plans<svg class="icon"><use href="#i-ext"/></svg></a>
+          <p class="disclaimer">Pricing set by PropStax and subject to change.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Get started -->
+<section class="section section--forest cta" data-section="Get Started" style="border-bottom:0">
+  <div class="container">
+    <span class="eyebrow">Get started</span>
+    <h2 class="h2 h2--cta">Ready to See Every Account in One Place?</h2>
+    <div class="tags"><span class="tag">Prop accounts</span><span class="tag">Drawdown and payout rules</span><span class="tag">Web, desktop and phone</span></div>
+    <div class="btn-row btn-row--center">
+      <a class="btn btn--primary" href="https://app.propstax.com/signup" target="_blank" rel="noopener" style="box-shadow:none">Sign up for PropStax<svg class="icon"><use href="#i-ext"/></svg></a>
+      <a class="btn btn--ghost" href="https://propstax.com" target="_blank" rel="noopener">Visit propstax.com<svg class="icon"><use href="#i-ext"/></svg></a>
+    </div>
+    <div class="social"><a href="https://x.com/propstax" target="_blank" rel="noopener" aria-label="PropStax on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></div>
+    <div class="all"><a href="/platforms" target="_top">View All Platforms<svg class="icon"><use href="#i-right"/></svg></a></div>
+  </div>
+</section>
+
+</div>
+
+<dialog class="viewer" id="viewer" aria-label="Screenshot">
+  <div class="viewer__scroll" id="viewer-scroll"><img id="viewer-img" alt=""></div>
+  <button type="button" class="viewer__close" id="viewer-close" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+  <p class="viewer__hint" id="viewer-hint" aria-hidden="true">Drag to look around. Double-tap to zoom out.</p>
+</dialog>
+
+<script src="js/satellite-dots-cursor.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // ---- The frame on Rithmic's site ---------------------------------------
+  // Rithmic's site can show this page in a frame (PropStaxEmbed.jsx) and
+  // size it to the page's height. The page talks only to a parent on its own
+  // site or on the list. It tells it three things: its height, where each
+  // section starts (for Rithmic's section dots), and where to scroll for an
+  // in-page link. And when a phone opens a screenshot full size, it asks
+  // which part of the frame is on screen.
+  var PARENTS = ['https://www.rithmic.com', 'https://rithmic.com'];
+  var LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+  var framed = window.parent !== window;
+  var parentOrigin = null;
+  if (framed) {
+    try {
+      if (location.ancestorOrigins && location.ancestorOrigins.length) parentOrigin = location.ancestorOrigins[0];
+    } catch (e) {}
+    if (!parentOrigin && document.referrer) {
+      try { parentOrigin = new URL(document.referrer).origin; } catch (e) {}
+    }
+    if (!(parentOrigin && (parentOrigin === location.origin || PARENTS.indexOf(parentOrigin) >= 0 || LOCAL.test(parentOrigin)))) parentOrigin = null;
+  }
+  if (parentOrigin) document.documentElement.classList.add('is-framed');
+
+  var page = document.getElementById('page');
+  function post(message) {
+    if (!parentOrigin) return;
+    message.source = 'propstax-rithmic';
+    window.parent.postMessage(message, parentOrigin);
+  }
+  var layoutQueued = false;
+  function sendLayout() {
+    if (!parentOrigin || layoutQueued) return;
+    layoutQueued = true;
+    requestAnimationFrame(function () {
+      layoutQueued = false;
+      var sections = [];
+      var nodes = document.querySelectorAll('[data-section]');
+      for (var i = 0; i < nodes.length; i++) {
+        sections.push({ label: nodes[i].getAttribute('data-section'), top: Math.round(nodes[i].getBoundingClientRect().top + window.scrollY) });
+      }
+      post({ type: 'layout', height: Math.ceil(page.getBoundingClientRect().height), sections: sections });
+    });
+  }
+  if (parentOrigin) {
+    if (window.ResizeObserver) new ResizeObserver(sendLayout).observe(page);
+    window.addEventListener('load', sendLayout);
+    window.addEventListener('resize', sendLayout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sendLayout);
+    sendLayout();
+  }
+
+  // In-page links: in the frame the parent scrolls; on its own the page does.
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a[data-scroll]');
+    if (!link) return;
+    var target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    event.preventDefault();
+    if (parentOrigin) post({ type: 'scrollTo', top: Math.round(target.getBoundingClientRect().top + window.scrollY) });
+    else target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  // ---- The cursor field in the hero (the engine's hero settings) ---------
+  if (window.PropStaxCursorField) {
+    window.PropStaxCursorField.mount(document.getElementById('hero'), document.getElementById('hero-canvas'), {
+      mode: 'hybrid',
+      anchorBiasX: 0.36,
+      anchorBiasY: 0.52
+    });
+  }
+
+  // ---- The discount code -------------------------------------------------
+  var copyButton = document.getElementById('copy-code');
+  var copyLabel = document.getElementById('copy-label');
+  var copyStatus = document.getElementById('copy-status');
+  var copyTimer = null;
+  copyButton.addEventListener('click', function () {
+    function done(ok) {
+      copyLabel.textContent = ok ? 'Copied' : 'RITHMIC';
+      copyStatus.textContent = ok ? 'Code RITHMIC copied.' : 'Copy the code RITHMIC by hand.';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { copyLabel.textContent = 'RITHMIC'; copyStatus.textContent = ''; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText('RITHMIC').then(function () { done(true); }, function () { done(false); });
+    } else {
+      done(false);
+    }
+  });
+
+  // ---- The prices ---------------------------------------------------------
+  // Read from propstax.com/pricing.json as the page loads, so they change when
+  // PropStax's do, with nothing to edit here. The file is built with
+  // PropStax's own pricing page: the prices alone, one entry for each billing
+  // term, each with the months it covers and each plan's price for it, null
+  // where a plan is not sold on that term. Each plan card shows its monthly
+  // price; under the code, Pro's monthly price struck through, then Pro
+  // quarterly's price a month and what it bills. Where the file cannot be read,
+  // or holds a figure that is not a price, the page shows no prices, as before.
+  var PRICING_JSON = 'https://propstax.com/pricing.json';
+  function isPrice(n) { return typeof n === 'number' && isFinite(n) && n > 0 && n < 100000; }
+  function money(n) { return '$' + (Math.round(n * 100) % 100 === 0 ? String(Math.round(n)) : n.toFixed(2)); }
+  // Each plan's monthly price and Pro's quarterly price, or null where the file
+  // is not one to show.
+  function readPricing(file) {
+    if (!file || file.currency !== 'USD' || !Array.isArray(file.prices)) return null;
+    var out = { basic: null, pro: null, proQuarter: null };
+    for (var i = 0; i < file.prices.length; i++) {
+      var entry = file.prices[i] || {};
+      var months = entry.months;
+      if (typeof months !== 'number' || Math.floor(months) !== months || months < 1 || months > 36) return null;
+      var tiers = ['basic', 'pro'];
+      for (var t = 0; t < tiers.length; t++) {
+        var price = entry[tiers[t]];
+        if (price === null || price === undefined) continue;
+        if (!isPrice(price)) return null;
+        if (months === 1) out[tiers[t]] = price;
+        if (months === 3 && tiers[t] === 'pro') out.proQuarter = price;
+      }
+    }
+    return out.basic || out.pro ? out : null;
+  }
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function showMonthly(card, price) {
+    if (!card || !price) return;
+    var line = el('p', 'plan__price');
+    line.appendChild(el('span', 'plan__amt', money(price)));
+    line.appendChild(el('span', 'plan__per', '/ month'));
+    card.querySelector('.plan__name').after(line);
+  }
+  // Under the code: Pro's monthly price struck through, then Pro quarterly's
+  // price a month, only where that is whole cents, and what it bills.
+  function showDeal(p) {
+    var coupon = document.querySelector('.coupon');
+    var cents = p.proQuarter ? Math.round(p.proQuarter * 100) : 0;
+    if (!coupon || !p.pro || !cents || cents % 3 !== 0 || cents / 3 >= Math.round(p.pro * 100)) return;
+    var deal = el('div', 'coupon__deal');
+    var line = el('p', 'coupon__price');
+    var was = el('s', 'coupon__was');
+    was.appendChild(el('span', 'sr-only', 'Was '));
+    was.appendChild(document.createTextNode(money(p.pro)));
+    line.appendChild(was);
+    line.appendChild(el('span', 'coupon__amt', money(cents / 3 / 100)));
+    line.appendChild(el('span', 'coupon__per', '/ month'));
+    deal.appendChild(line);
+    deal.appendChild(el('p', 'coupon__billed', 'Billed ' + money(p.proQuarter) + ' every 3 months'));
+    coupon.querySelector('.coupon__meta').after(deal);
+  }
+  function showPricing(p) {
+    if (!p) return;
+    showMonthly(document.querySelector('[data-plan="basic"]'), p.basic);
+    showMonthly(document.querySelector('[data-plan="pro"]'), p.pro);
+    showDeal(p);
+    sendLayout();
+  }
+  if (window.fetch) {
+    fetch(PRICING_JSON, { credentials: 'omit' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (file) { showPricing(readPricing(file)); })
+      .catch(function () {});
+  }
+
+  // ---- The steps, one at a time -------------------------------------------
+  var root = document.getElementById('stepper');
+  var steps = Array.prototype.slice.call(root.querySelectorAll('[data-step]'));
+  var count = steps.length;
+  var current = 0;
+  var phone = matchMedia('(max-width: 639px)');
+
+  function titleOf(i) { return steps[i].querySelector('.step__title').textContent; }
+  function bodyOf(i) { return steps[i].querySelector('.step__body').textContent; }
+
+  root.classList.add('stepper');
+  root.setAttribute('role', 'region');
+  root.setAttribute('aria-roledescription', 'carousel');
+  root.setAttribute('aria-label', 'Connect Rithmic in six steps');
+  var list = root.querySelector('.steps');
+  list.removeAttribute('aria-label');
+  list.setAttribute('role', 'presentation');
+
+  var stage = document.createElement('div');
+  stage.className = 'stepper__stage';
+  var frame = document.createElement('div');
+  frame.className = 'card stepper__frame';
+  var counter = document.createElement('p');
+  counter.className = 'stepper__count';
+  counter.setAttribute('aria-hidden', 'true');
+  frame.appendChild(counter);
+  root.insertBefore(stage, list);
+  stage.appendChild(frame);
+  frame.appendChild(list);
+
+  var controls = document.createElement('div');
+  controls.className = 'stepper__controls';
+  controls.innerHTML =
+    '<button type="button" class="stepper__arrow" data-go="-1" aria-label="Previous step"><svg class="icon"><use href="#i-prev"/></svg><span class="stepper__arrow-label">Previous</span></button>' +
+    '<div class="stepper__dots"></div>' +
+    '<button type="button" class="stepper__arrow" data-go="1" aria-label="Next step"><span class="stepper__arrow-label">Next</span><svg class="icon"><use href="#i-next"/></svg></button>';
+  frame.appendChild(controls);
+  var prevButton = controls.querySelector('[data-go="-1"]');
+  var nextButton = controls.querySelector('[data-go="1"]');
+  var dots = controls.querySelector('.stepper__dots');
+
+  var side = document.createElement('ol');
+  side.className = 'stepper__list';
+  stage.appendChild(side);
+
+  var live = document.createElement('p');
+  live.className = 'sr-only';
+  live.setAttribute('aria-live', 'polite');
+  root.appendChild(live);
+
+  var dotButtons = [];
+  var itemButtons = [];
+  steps.forEach(function (step, i) {
+    step.setAttribute('role', 'group');
+    step.setAttribute('aria-roledescription', 'slide');
+    step.setAttribute('aria-label', 'Step ' + (i + 1) + ' of ' + count + ': ' + titleOf(i));
+
+    var dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'stepper__dot';
+    dot.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + titleOf(i));
+    dot.addEventListener('click', function () { show(i, true); });
+    dots.appendChild(dot);
+    dotButtons.push(dot);
+
+    var li = document.createElement('li');
+    var item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'stepper__item';
+    item.innerHTML = '<span class="stepper__item-head"><span class="step__num"></span><span class="step__title"></span></span><span class="stepper__item-body"></span>';
+    item.querySelector('.step__num').textContent = String(i + 1).padStart(2, '0');
+    item.querySelector('.step__title').textContent = titleOf(i);
+    item.querySelector('.stepper__item-body').textContent = bodyOf(i);
+    item.addEventListener('click', function () { show(i, true); });
+    li.appendChild(item);
+    side.appendChild(li);
+    itemButtons.push(item);
+  });
+
+  // Once the steps come near the screen, every step's picture loads, so a
+  // step change never waits on the network.
+  if (window.IntersectionObserver) {
+    var near = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+      near.disconnect();
+      for (var k = 0; k < count; k++) preload(k);
+    }, { rootMargin: '600px 0px' });
+    near.observe(root);
+  }
+
+  function preload(i) {
+    if (i < 0 || i >= count) return;
+    var picture = steps[i].querySelector('picture');
+    var src = phone.matches ? picture.querySelector('source').getAttribute('srcset') : picture.querySelector('img').getAttribute('src');
+    var image = new Image();
+    image.src = src;
+  }
+
+  function show(i, announce) {
+    current = Math.max(0, Math.min(count - 1, i));
+    steps.forEach(function (step, j) { step.classList.toggle('is-off', j !== current); });
+    dotButtons.forEach(function (dot, j) {
+      if (j === current) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
+    });
+    itemButtons.forEach(function (item, j) {
+      if (j === current) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+    });
+    prevButton.disabled = current === 0;
+    nextButton.disabled = current === count - 1;
+    counter.textContent = 'Step ' + (current + 1) + ' of ' + count;
+    if (announce) live.textContent = 'Step ' + (current + 1) + ' of ' + count + ': ' + titleOf(current) + '. ' + bodyOf(current);
+    preload(current + 1);
+    preload(current - 1);
+    sendLayout();
+  }
+
+  prevButton.addEventListener('click', function () { show(current - 1, true); });
+  nextButton.addEventListener('click', function () { show(current + 1, true); });
+  root.addEventListener('keydown', function (event) {
+    var go = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: count - 1 }[event.key];
+    if (go === undefined) return;
+    event.preventDefault();
+    show(go, true);
+    var focusTarget = getComputedStyle(side).display !== 'none' ? itemButtons[current] : dotButtons[current];
+    if (root.contains(document.activeElement) && document.activeElement !== prevButton && document.activeElement !== nextButton) focusTarget.focus();
+  });
+
+  // A swipe on the picture moves a step on a touch screen.
+  var swipe = null;
+  frame.addEventListener('pointerdown', function (event) {
+    if (event.pointerType === 'mouse') return;
+    swipe = { x: event.clientX, y: event.clientY };
+  });
+  frame.addEventListener('pointerup', function (event) {
+    if (!swipe) return;
+    var dx = event.clientX - swipe.x;
+    var dy = event.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1), true);
+  });
+  frame.addEventListener('pointercancel', function () { swipe = null; });
+
+  show(0, false);
+
+  // ---- A desktop screenshot, enlarged ------------------------------------
+  // The desktop screenshots show at half their size or less on every screen.
+  // The arrows button in each one's corner, or on a touch screen a tap on the
+  // picture, opens it in a viewer at three quarters of its own size, to drag
+  // around with a finger or the mouse. A double tap or a double click zooms
+  // out to the whole picture and back in. It closes with its X, Escape, a tap
+  // or click beside the picture, or the back button or gesture.
+  var viewer = document.getElementById('viewer');
+  var viewerScroll = document.getElementById('viewer-scroll');
+  var viewerImg = document.getElementById('viewer-img');
+  var viewerHint = document.getElementById('viewer-hint');
+  var narrow = matchMedia('(max-width: 639px)');
+  var coarse = matchMedia('(pointer: coarse)');
+  var viewerDrag = null;
+  var viewerDragged = false;
+  var viewerEntry = false;
+  var viewerOpener = null;
+  var viewerAsking = false;
+  var viewerOpenedAt = 0;
+  var viewerNatural = { w: 0, h: 0 };
+  var viewerZoomed = true;
+  var viewerLastTap = null;
+
+  // Zoomed in, the picture is three quarters of its own size; zoomed out, the
+  // whole picture fits the screen. A double tap switches between the two, as
+  // a phone's own photo viewer does, keeping the spot tapped under the finger.
+  function viewerZoomWidth() { return Math.round(viewerNatural.w * 0.75); }
+  function viewerFitWidth() {
+    var box = viewerScroll.getBoundingClientRect();
+    return Math.max(1, Math.floor(Math.min(box.width - 24, (box.height - 24) * viewerNatural.w / viewerNatural.h)));
+  }
+  // Whether the picture is larger than the viewer, so there is somewhere to drag.
+  function viewerOverflows() {
+    return viewerScroll.scrollWidth > viewerScroll.clientWidth + 1 || viewerScroll.scrollHeight > viewerScroll.clientHeight + 1;
+  }
+  // The hint names a tap on a touch screen and a click with a mouse. On a
+  // screen where the whole picture fits at its zoomed in size, there is
+  // nothing to drag or zoom, so there is no hint.
+  function showViewerHint() {
+    var canZoom = viewerFitWidth() < viewerZoomWidth();
+    var act = coarse.matches ? 'Double-tap' : 'Double-click';
+    viewerScroll.classList.toggle('can-drag', !coarse.matches && viewerOverflows());
+    viewerHint.textContent = !canZoom ? '' : viewerZoomed ? 'Drag to look around. ' + act + ' to zoom out.' : act + ' to zoom in.';
+    viewerHint.hidden = !canZoom;
+    viewerOpenedAt = performance.now();
+  }
+  function setViewerZoom(zoomed, x, y) {
+    var before = viewerImg.getBoundingClientRect();
+    var rx = (x - before.left) / before.width;
+    var ry = (y - before.top) / before.height;
+    viewerZoomed = zoomed;
+    viewerImg.style.width = (zoomed ? viewerZoomWidth() : viewerFitWidth()) + 'px';
+    var after = viewerImg.getBoundingClientRect();
+    viewerScroll.scrollLeft += after.left + rx * after.width - x;
+    viewerScroll.scrollTop += after.top + ry * after.height - y;
+    showViewerHint();
+  }
+
+  // In Rithmic's frame the page is as tall as itself, so "the screen" is the
+  // part of the frame the visitor can see. The parent says which part that
+  // is; a parent that does not answer gets the screen's height around the
+  // picture tapped, or, asked again with no picture, keeps the place it had.
+  function visibleArea(img) {
+    return new Promise(function (resolve) {
+      if (!parentOrigin) { resolve(null); return; }
+      var settled = false;
+      function finish(area) {
+        if (settled) return;
+        settled = true;
+        window.removeEventListener('message', onAnswer);
+        resolve(area);
+      }
+      function onAnswer(event) {
+        if (event.origin !== parentOrigin || event.source !== window.parent) return;
+        var data = event.data;
+        if (!data || data.source !== 'propstax-rithmic-host' || data.type !== 'viewport') return;
+        if (!isFinite(data.top) || !isFinite(data.height) || data.height < 200) return;
+        finish({ top: data.top, height: data.height });
+      }
+      window.addEventListener('message', onAnswer);
+      post({ type: 'viewport' });
+      setTimeout(function () {
+        if (!img) { finish(null); return; }
+        var box = img.getBoundingClientRect();
+        var height = Math.min(window.screen && screen.height ? screen.height : 700, 900) * 0.85;
+        finish({ top: Math.max(0, box.top + window.scrollY + box.height / 2 - height / 2), height: height });
+      }, 300);
+    });
+  }
+
+  function placeViewer(area) {
+    viewer.style.top = area ? Math.round(area.top) + 'px' : '';
+    viewer.style.height = area ? Math.round(area.height) + 'px' : '';
+    viewer.style.bottom = area ? 'auto' : '';
+  }
+
+  function openViewer(img, opener) {
+    if (viewer.open || viewerAsking) return;
+    viewerAsking = true;
+    viewerOpener = opener;
+    visibleArea(img).then(function (area) {
+      viewerAsking = false;
+      viewerImg.src = img.currentSrc || img.src;
+      viewerImg.alt = img.alt;
+      viewerNatural = {
+        w: img.naturalWidth || Number(img.getAttribute('width')),
+        h: img.naturalHeight || Number(img.getAttribute('height'))
+      };
+      viewerZoomed = true;
+      viewerLastTap = null;
+      viewerImg.style.width = viewerZoomWidth() + 'px';
+      viewer.setAttribute('aria-label', img.alt);
+      placeViewer(area);
+      document.documentElement.classList.add('viewer-open');
+      viewer.showModal();
+      viewerScroll.scrollTo(0, 0);
+      showViewerHint();
+      history.pushState({ propstaxViewer: true }, '');
+      viewerEntry = true;
+    });
+  }
+
+  viewer.addEventListener('close', function () {
+    document.documentElement.classList.remove('viewer-open');
+    viewerImg.removeAttribute('src');
+    if (viewerEntry) {
+      viewerEntry = false;
+      history.back();
+    }
+    if (viewerOpener && viewerOpener.isConnected) viewerOpener.focus({ preventScroll: true });
+  });
+  window.addEventListener('popstate', function () {
+    if (!viewerEntry) return;
+    viewerEntry = false;
+    if (viewer.open) viewer.close();
+  });
+  document.getElementById('viewer-close').addEventListener('click', function () { viewer.close(); });
+  viewerScroll.addEventListener('click', function (event) {
+    if (event.target === viewerScroll) viewer.close();
+  });
+  // A mouse drags the picture around as a finger does. A drag is never a
+  // click, so it neither closes the viewer nor counts toward a double click.
+  viewerImg.addEventListener('dragstart', function (event) { event.preventDefault(); });
+  viewerScroll.addEventListener('pointerdown', function (event) {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !viewerOverflows()) return;
+    viewerDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: viewerScroll.scrollLeft, top: viewerScroll.scrollTop };
+    viewerDragged = false;
+  });
+  viewerScroll.addEventListener('pointermove', function (event) {
+    if (!viewerDrag || event.pointerId !== viewerDrag.id) return;
+    var dx = event.clientX - viewerDrag.x;
+    var dy = event.clientY - viewerDrag.y;
+    if (!viewerDragged && Math.abs(dx) + Math.abs(dy) < 5) return;
+    if (!viewerDragged) {
+      viewerDragged = true;
+      viewerScroll.setPointerCapture(event.pointerId);
+      viewerScroll.classList.add('is-dragging');
+    }
+    viewerScroll.scrollLeft = viewerDrag.left - dx;
+    viewerScroll.scrollTop = viewerDrag.top - dy;
+  });
+  function endViewerDrag() {
+    viewerDrag = null;
+    viewerScroll.classList.remove('is-dragging');
+  }
+  viewerScroll.addEventListener('pointerup', endViewerDrag);
+  viewerScroll.addEventListener('pointercancel', endViewerDrag);
+  viewerScroll.addEventListener('click', function (event) {
+    if (!viewerDragged) return;
+    viewerDragged = false;
+    viewerLastTap = null;
+    event.stopPropagation();
+  }, true);
+  // The hint goes once the visitor drags, not when opening puts the picture back at its start.
+  // Two taps or clicks on the picture within 350 ms, close together, are a
+  // double tap. A drag fires no click, so dragging never counts as a tap.
+  viewerImg.addEventListener('click', function (event) {
+    var now = performance.now();
+    var last = viewerLastTap;
+    if (last && now - last.t < 350 && Math.abs(event.clientX - last.x) < 30 && Math.abs(event.clientY - last.y) < 30) {
+      viewerLastTap = null;
+      if (viewerFitWidth() < viewerZoomWidth()) setViewerZoom(!viewerZoomed, event.clientX, event.clientY);
+    } else {
+      viewerLastTap = { t: now, x: event.clientX, y: event.clientY };
+    }
+  });
+  // Zoomed out, the picture keeps fitting the viewer when the phone turns.
+  // The viewer's own size is read once the browser has laid it out again.
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      if (!viewer.open) return;
+      if (!viewerZoomed) viewerImg.style.width = viewerFitWidth() + 'px';
+      viewerScroll.classList.toggle('can-drag', !coarse.matches && viewerOverflows());
+    }).observe(viewerScroll);
+  }
+  // In the frame, the part on screen moves when the phone turns: ask again.
+  window.addEventListener('resize', function () {
+    if (!viewer.open || !parentOrigin) return;
+    visibleArea(null).then(function (area) {
+      if (area && viewer.open) placeViewer(area);
+    });
+  });
+  viewerScroll.addEventListener('scroll', function () {
+    if (performance.now() - viewerOpenedAt > 250) viewerHint.hidden = true;
+  }, { passive: true });
+
+  if (viewer.showModal) {
+    Array.prototype.forEach.call(document.querySelectorAll('img[data-zoom]'), function (img) {
+      var wrap = document.createElement('div');
+      wrap.className = 'zoomable';
+      img.parentNode.insertBefore(wrap, img);
+      wrap.appendChild(img);
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'zoom-chip';
+      chip.setAttribute('aria-label', 'Enlarge: ' + img.alt);
+      chip.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>';
+      chip.addEventListener('click', function () { openViewer(img, chip); });
+      img.addEventListener('click', function () { if (narrow.matches || coarse.matches) openViewer(img, chip); });
+      wrap.appendChild(chip);
+    });
+  }
+})();
+</script>
+</body>
+</html>

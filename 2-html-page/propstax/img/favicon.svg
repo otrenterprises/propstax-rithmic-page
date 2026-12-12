@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-label="PropStax">
+  <!-- MULTICOLOR SINCE 2026-09-22, matching the app's BrandMark and the landing
+       and help sites. It stayed a single #1bc194 after the mark moved.
+
+       NEVER TWO HYPHENS IN A ROW INSIDE THIS COMMENT. This file is XML, and XML
+       forbids them in a comment: the whole icon then fails to parse, and the
+       browser shows its last saved icon, or none, with no error anywhere except
+       when this file is opened directly. The first version of this comment named
+       the CSS tokens with their leading dashes and broke the favicon on all three
+       sites; found 2026-10-20. Name a token without its dashes, as below.
+
+       THE COLORS ARE LITERALS HERE AND THAT IS NOT A MISTAKE. BrandMark.tsx
+       paints this same geometry from the mark-ink, mark-b1, mark-b2 and mark-b3
+       tokens, because it is INLINE and can read data-theme. A favicon is an
+       isolated document loaded through <link rel="icon">: it cannot see the
+       page, its tokens, or the user's color base. prefers-color-scheme is the
+       only signal it gets, so the two theme-dependent values are duplicated
+       into the media query below. Change one, change the other.
+
+       WHICH VALUES FLIP, AND WHY ONLY THOSE. mark-ink and mark-b3 invert
+       between light and dark because the mark sits on a ground that inverts.
+       Coral and amber stay put in both, because they read on either.
+
+       THE TILE STAYS. BrandMark is transparent so whatever is behind shows
+       through; a tab or a bookmark sits on chrome we do not control, so the
+       icon brings its own ground.
+
+       It does NOT follow the color base. A palette re-grounds the app; it does
+       not re-color the product's logo. Same rule as the grad-primary token. -->
+  <style>
+    .tile { fill: #0b1220 }
+    .ring { stroke: rgba(255,255,255,.05) }
+    .ink  { fill: #e9fff5 }
+    .b3   { fill: #5ee0b0 }
+    @media (prefers-color-scheme: light) {
+      .tile { fill: #ffffff }
+      .ring { stroke: #e4e4e7 }
+      .ink  { fill: #07402f }
+      .b3   { fill: #0b6b4f }
+    }
+  </style>
+  <rect class="tile" width="500" height="500" rx="110"/>
+  <rect class="ring" x="6" y="6" width="488" height="488" rx="104" fill="none" stroke-width="6"/>
+  <path class="ink" fill-rule="evenodd" d="M 100,20 H 260 A 132.5,132.5 0 0,1 392.5,152.5 A 132.5,132.5 0 0,1 260,285 H 186 V 408 H 100 Z M 186,106 H 260 A 46.5,46.5 0 0,1 306.5,152.5 A 46.5,46.5 0 0,1 260,199 H 186 Z"/>
+  <rect fill="#ff8370" x="100" y="428" width="86" height="52" rx="18"/>
+  <rect fill="#ffc857" x="210" y="340" width="90" height="140" rx="20"/>
+  <rect class="b3" x="324" y="275" width="90" height="205" rx="20"/>
+</svg>
